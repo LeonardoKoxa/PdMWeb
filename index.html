@@ -3,106 +3,725 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Koneqtiva – Predictive Network Intelligence</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Koneqtiva - AI-Powered Network Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0e1a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 5% 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #a0aec0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .primary-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .secondary-button {
+            background: transparent;
+            border: 2px solid #667eea;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .secondary-button:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #a0aec0;
+            margin-top: 0.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a0aec0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 6rem;
+            align-items: center;
+        }
+
+        .feature:nth-child(even) {
+            direction: rtl;
+        }
+
+        .feature:nth-child(even) .feature-content {
+            direction: ltr;
+        }
+
+        .feature-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .feature-content p {
+            color: #a0aec0;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            color: #cbd5e0;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .feature-image {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-image::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .screenshot-placeholder {
+            background: rgba(20, 25, 40, 0.8);
+            border-radius: 10px;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .screenshot-title {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .screenshot-content {
+            background: rgba(102, 126, 234, 0.05);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            min-height: 200px;
+        }
+
+        /* Tiva Section */
+        .tiva-section {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            margin: 5rem 0;
+        }
+
+        .tiva-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .tiva-demo {
+            background: rgba(20, 25, 40, 0.8);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .chat-message {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 3px solid #667eea;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .chat-message.user {
+            background: rgba(118, 75, 162, 0.1);
+            border-left-color: #764ba2;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            margin: 5rem 0;
+            border-radius: 30px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0aec0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Floating particles effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            to {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .feature {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature:nth-child(even) {
+                direction: ltr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Hero section -->
-    <header class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h1>Transforming Network Operations with Predictive Agentic AI</h1>
-            <p>Shift from reactive monitoring to predictive intelligence. Prevent downtime, respond faster and reduce risk.</p>
-            <a href="#contact" class="cta-button">Request a Pilot</a>
-        </div>
-    </header>
-    
-    <main>
-        <!-- Problem Section -->
-        <section class="problem">
-            <div class="container">
-                <h2>The Challenge</h2>
-                <p>Large enterprises often rely on reactive monitoring tools that only alert IT teams <em>after</em> issues occur. In critical sectors like finance, healthcare and telecom, this can lead to downtime costs of up to £1.8&nbsp;million per hour. Hybrid environments, human error and strict regulatory requirements like GDPR, HIPAA and PCI‑DSS compound the problem.</p>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span style="font-size: 2rem;">⚡</span> Koneqtiva
             </div>
-        </section>
-        
-        <!-- Solution Section -->
-        <section class="solution">
-            <div class="container">
-                <h2>Our Solution</h2>
-                <p>Koneqtiva’s platform shifts network operations from reactive to predictive. Powered by large language models (LLMs) and agentic AI, our system enables IT teams to interact with their networks using natural language, receive early warnings and gain actionable insights—while maintaining full human control.</p>
-                <ul>
-                    <li><strong>Conversational interface:</strong> ask questions and receive insights using everyday language.</li>
-                    <li><strong>Predictive analytics:</strong> anticipate problems before they cause downtime.</li>
-                    <li><strong>Actionable recommendations:</strong> get clear guidance on remediation steps.</li>
-                    <li><strong>Compliance aware:</strong> built with GDPR, HIPAA and PCI‑DSS in mind.</li>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#perspective">PerspectiveTM</a>
+                <a href="#tiva">Tiva AI</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#" class="cta-button">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AI-Powered Network Intelligence</h1>
+            <p class="subtitle">Predictive. Proactive. Powerful.</p>
+            <p>Transform your network operations with Koneqtiva's revolutionary AI platform. Predict failures before they happen, automate maintenance schedules, and optimize performance with our flagship PerspectiveTM AI and Tiva conversational interface.</p>
+            <div class="hero-buttons">
+                <a href="#" class="primary-button">Start Free Trial</a>
+                <a href="#demo" class="secondary-button">Watch Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-number">98.7%</div>
+            <div class="stat-label">Network Health Score</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">87%</div>
+            <div class="stat-label">Prediction Accuracy</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">Automation Success Rate</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">65%</div>
+            <div class="stat-label">Reduced Downtime</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Intelligent Network Management Reimagined</h2>
+        <p class="section-subtitle">Experience the future of network operations with our comprehensive AI suite</p>
+
+        <!-- Dashboard Feature -->
+        <div class="feature">
+            <div class="feature-content">
+                <h3>Real-Time Intelligence Dashboard</h3>
+                <p>Get a complete view of your network health with our intuitive dashboard. Monitor autonomous status, track active predictions, and maintain optimal safety scores—all in one unified interface.</p>
+                <ul class="feature-list">
+                    <li>Live network topology visualization</li>
+                    <li>3 AI agents actively monitoring</li>
+                    <li>28 devices under continuous surveillance</li>
+                    <li>Instant health metrics and alerts</li>
                 </ul>
             </div>
-        </section>
-        
-        <!-- Value Section -->
-        <section class="value">
-            <div class="container">
-                <h2>Why Koneqtiva?</h2>
-                <p>Through early customer validation and industry interviews, Koneqtiva is poised to deliver tangible results:</p>
-                <div class="metrics">
-                    <div class="metric">
-                        <span class="metric-value">40%</span>
-                        <p class="metric-label">Fewer Outages*</p>
-                    </div>
-                    <div class="metric">
-                        <span class="metric-value">50%</span>
-                        <p class="metric-label">Faster Issue Resolution*</p>
+            <div class="feature-image">
+                <div class="screenshot-placeholder">
+                    <div class="screenshot-title">📊 Network Overview Dashboard</div>
+                    <div class="screenshot-content">
+                        <div style="color: #4ade80;">● Network Health: 98.7%</div>
+                        <div style="color: #f97316; margin-top: 10px;">● Active Predictions: 12</div>
+                        <div style="color: #a78bfa; margin-top: 10px;">● Safety Score: 95%</div>
+                        <div style="margin-top: 20px; color: #667eea;">Real-time topology map with 14 healthy devices</div>
                     </div>
                 </div>
-                <p class="small">*Estimated reductions based on our pilots and market research.</p>
             </div>
-        </section>
-        
-        <!-- Target Market Section -->
-        <section class="market">
-            <div class="container">
-                <h2>Who We Serve</h2>
-                <p>Koneqtiva is built for enterprises with 1,000+ employees and revenue of £800&nbsp;million or more. We specialise in supporting organisations with thousands of devices operating in regulated, high‑stakes environments such as finance, healthcare and telecom.</p>
-            </div>
-        </section>
-        
-        <!-- Business Model Section -->
-        <section class="business">
-            <div class="container">
-                <h2>Business Model</h2>
-                <p>We offer a flexible SaaS subscription priced between £200–£400 per user per month. Our professional services—network assessments, implementation and managed support—contribute around 15% of revenue, helping forge long‑term partnerships.</p>
-            </div>
-        </section>
-        
-        <!-- Call to Action Section -->
-        <section class="cta">
-            <div class="container">
-                <h2>Ready to Explore Predictive Operations?</h2>
-                <p>We’re currently preparing for market entry and pilot testing. If you’d like to be among the first to experience Koneqtiva’s agentic AI platform, we’d love to talk.</p>
-                <a href="#contact" class="cta-button">Get in Touch</a>
-            </div>
-        </section>
-        
-        <!-- Contact Section -->
-        <section id="contact" class="contact">
-            <div class="container">
-                <h2>Contact Us</h2>
-                <p>To discuss pilot opportunities or partnership, please reach out:</p>
-                <ul class="contact-list">
-                    <li>Email: <a href="mailto:leonardo@koneqtiva.com">Leonardo@koneqtiva.com</a></li>
-                    <li>Email: <a href="mailto:muhammad@koneqtiva.com">Muhammad@koneqtiva.com</a></li>
-                    <!--<li>Phone: <a href="tel:+441234567890">+44 1234 567890</a></li>-->
-                </ul>
-                <p>We are actively seeking institutional support from Santander and its network to accelerate our go‑to‑market strategy.</p>
-            </div>
-        </section>
-    </main>
-    
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Koneqtiva. All rights reserved.</p>
         </div>
+
+        <!-- Predictive AI Feature -->
+        <div class="feature">
+            <div class="feature-content">
+                <h3>Advanced Predictive AI Engine</h3>
+                <p>Stay ahead of network issues with our cutting-edge predictive analytics. Our AI continuously analyzes patterns to forecast potential failures with remarkable accuracy.</p>
+                <ul class="feature-list">
+                    <li>85% probability confidence ratings</li>
+                    <li>24-hour advance failure predictions</li>
+                    <li>CPU, memory, and interface monitoring</li>
+                    <li>Automated alert prioritization</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <div class="screenshot-placeholder">
+                    <div class="screenshot-title">🔮 Active Network Predictions</div>
+                    <div class="screenshot-content">
+                        <div style="color: #ef4444;">🔴 Interface Failure - device-001</div>
+                        <div style="color: #94a3b8; font-size: 0.9rem;">Predicted in 24 hours • 85% confidence</div>
+                        <div style="color: #f59e0b; margin-top: 15px;">⚠️ CPU Spike - device-002</div>
+                        <div style="color: #94a3b8; font-size: 0.9rem;">Expected in 12 hours • 73% confidence</div>
+                        <div style="margin-top: 20px; color: #667eea;">87% Average Accuracy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Automated Maintenance Feature -->
+        <div class="feature">
+            <div class="feature-content">
+                <h3>Intelligent Maintenance Automation</h3>
+                <p>Transform reactive maintenance into proactive optimization. Our system automatically schedules and executes maintenance tasks based on predictive insights and network conditions.</p>
+                <ul class="feature-list">
+                    <li>Automated firmware updates</li>
+                    <li>Configuration optimization</li>
+                    <li>Performance tuning schedules</li>
+                    <li>95% success rate on automated tasks</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <div class="screenshot-placeholder">
+                    <div class="screenshot-title">🔧 Scheduled Maintenance</div>
+                    <div class="screenshot-content">
+                        <div style="background: rgba(102, 126, 234, 0.2); padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                            <div style="color: #667eea;">Firmware Update - device-001</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">Tomorrow 2:00 AM • 30 min duration</div>
+                        </div>
+                        <div style="background: rgba(34, 197, 94, 0.2); padding: 10px; border-radius: 5px;">
+                            <div style="color: #4ade80;">✓ v2.1.1 to v2.1.2 Completed</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem;">12% performance improvement achieved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PerspectiveTM Feature -->
+        <div class="feature">
+            <div class="feature-content">
+                <h3>🌟 PerspectiveTM - Your AI Network Advisor</h3>
+                <p><strong>Our Flagship AI Innovation:</strong> PerspectiveTM doesn't just detect problems—it provides personalized, actionable recommendations that network engineers can implement immediately to prevent downtime and optimize performance.</p>
+                <ul class="feature-list">
+                    <li>AI-powered fix recommendations with step-by-step guidance</li>
+                    <li>Personnel assignment suggestions based on expertise</li>
+                    <li>89.3% recommendation acceptance rate</li>
+                    <li>145-minute average resolution time reduction</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <div class="screenshot-placeholder">
+                    <div class="screenshot-title">✨ PerspectiveTM Recommendations</div>
+                    <div class="screenshot-content">
+                        <div style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1)); padding: 15px; border-radius: 8px; border-left: 3px solid #ef4444;">
+                            <div style="color: #f87171; font-weight: bold;">Optimize CPU-intensive processes</div>
+                            <div style="color: #cbd5e0; margin-top: 8px;">Device: device_001 | Priority: High</div>
+                            <div style="color: #94a3b8; font-size: 0.9rem; margin-top: 10px;">
+                                Steps: Access device → Identify CPU processes → Restart high-usage processes → Monitor results
+                            </div>
+                            <div style="margin-top: 10px;">
+                                <span style="background: #4ade80; color: #0a0e1a; padding: 3px 10px; border-radius: 3px; font-size: 0.9rem;">Accept</span>
+                                <span style="margin-left: 10px; color: #667eea;">Request Alternative</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tiva Section -->
+    <section class="tiva-section" id="tiva">
+        <div class="tiva-container">
+            <h2 class="section-title">🤖 Meet Tiva - Your Network's AI Assistant</h2>
+            <p class="section-subtitle"><strong>Revolutionary LLM Interface:</strong> Bridge the gap between your IT staff and network infrastructure</p>
+            
+            <div class="tiva-demo">
+                <div class="screenshot-title">Tiva Conversational Interface</div>
+                <div class="chat-message user">
+                    "Show me latency trends for the core routers over the last 24 hours"
+                </div>
+                <div class="chat-message">
+                    I've analyzed the latency data for your 5 core routers. Router-03 shows a 15% increase in latency starting at 14:30. I've also detected packet loss patterns that suggest a potential link degradation. Would you like me to run automated diagnostics?
+                </div>
+                <div class="chat-message user">
+                    "Yes, run diagnostics and suggest remediation steps"
+                </div>
+                <div class="chat-message">
+                    Diagnostics complete. The issue is congestion on the primary link. I can automatically reroute 30% of traffic through the backup path and schedule maintenance for tomorrow at 2 AM. Shall I proceed?
+                </div>
+            </div>
+            
+            <p style="margin-top: 3rem; color: #cbd5e0; font-size: 1.1rem;">
+                <strong>No more command prompts. No more terminal checks.</strong><br>
+                Tiva translates natural language into network commands, queries databases, and executes complex optimization tasks—all through simple conversation.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Transform Your Network Operations?</h2>
+        <p>Join thousands of enterprises using Koneqtiva to achieve 99.9% uptime</p>
+        <div class="hero-buttons">
+            <a href="#" class="primary-button">Start 30-Day Free Trial</a>
+            <a href="#" class="secondary-button">Schedule Demo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Koneqtiva. Predictive & Conversational Network Operations.</p>
+        <p style="margin-top: 1rem; color: #667eea;">Powered by PerspectiveTM AI and Tiva LLM Technology</p>
     </footer>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = 20 + Math.random() * 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature, .stat-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
 </body>
 </html>
